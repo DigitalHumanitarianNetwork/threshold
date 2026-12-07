@@ -30,7 +30,7 @@ function thrGuard(roles) {
     if (r.error === 'invalid_token') { sessionStorage.removeItem('thr_token'); location.href = 'login.html'; throw new Error('redirect'); }
     if (r.error) throw new Error(r.error);
     if (roles.indexOf(r.role) < 0) {
-      document.body.innerHTML = '<div class="tbar"><div class="wrap tbar-in"><a class="tmark" href="login.html">Threshold <span>Evaluations</span> <span class="alpha-badge">alpha</span></a></div></div>' +
+      document.body.innerHTML = '<div class="tbar"><div class="wrap tbar-in"><a class="tmark" href="login.html">Threshold <span>Evaluations</span> <span class="alpha-badge">proof of concept</span></a></div></div>' +
         '<section class="asect"><div class="wrap"><h1 class="ah1">Waiting for approval</h1>' +
         '<p class="alead">Your account <b>' + r.email + '</b> is on the list as <b>pending</b>. An admin has been emailed. You will get in once they change your role to editor or admin.</p>' +
         '<p class="alead"><a href="login.html">Back to sign in</a></p></div></section>';
