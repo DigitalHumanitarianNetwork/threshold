@@ -55,6 +55,27 @@
       "label": "Nemotron 3 Ultra 550B (NVIDIA build)",
       "key": "nvidia",
       "enabled": true
+    },
+    {
+      "id": "bedrock:amazon.nova-micro-v1:0",
+      "label": "Nova Micro (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false
+    },
+    {
+      "id": "bedrock:amazon.nova-lite-v1:0",
+      "label": "Nova Lite (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false
+    },
+    {
+      "id": "bedrock:openai.gpt-oss-120b-1:0",
+      "label": "gpt-oss-120b (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false
     }
   ],
   "answer_instruction": "Answer the following question about humanitarian work. Be accurate and concise (under 250 words).",
@@ -63,5 +84,5 @@
     "gemini": "google:gemini-3.5-flash-lite",
     "openrouter_free": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
   },
-  "note": "Gemini and Nemotron 3.5 Lightning (free) are on; Gemini is the judge. Gemma and Ling are off (rate limited or stalled on the free tier). A run with question_limit above 0 does not write the public results."
+  "note": "Gemini and Nemotron 3.5 Lightning (free) are on; Gemini is the judge. Gemma and Ling are off (rate limited or stalled on the free tier). A run with question_limit above 0 does not write the public results. Bedrock models are off by default and only run when named in the model input (they cost money)."
 }
