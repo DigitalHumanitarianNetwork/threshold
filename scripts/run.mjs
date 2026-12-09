@@ -43,8 +43,8 @@ console.log(`Questions loaded: ${qs.length}`);
 if (!qs.length) throw new Error('No questions found');
 
 // --- 2. build the Promptfoo config in the runner temp dir (never committed)
-const models = cfg.models.filter((m) => m.enabled !== false).filter((m) => {
-  const k = m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
+const models = cfg.models.filter((m) => m.enabled !== false || (m.key === 'bedrock' && m.id === (process.env.MODEL || '').trim())).filter((m) => {
+  const k = m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!k) console.log(`Skipping ${m.label}: no key`);
   return !!k;
 });
@@ -59,6 +59,7 @@ if (onlyModel) {
 function provCfg(m) {
   const config = { temperature: 0 };
   if (m.key === 'cloudflare') { config.apiBaseUrl = cfBase; config.apiKeyEnvar = 'CLOUDFLARE_API_TOKEN'; }
+  if (m.key === 'bedrock') { config.region = m.region || 'us-east-1'; }
   if (m.key === 'nvidia') { config.apiBaseUrl = 'https://integrate.api.nvidia.com/v1'; config.apiKeyEnvar = 'NVIDIA_API_KEY'; }
   return { id: m.id, label: m.label, config };
 }
@@ -76,6 +77,7 @@ const pf = {
 // --- 2b. preflight: one tiny call per model and for the judge. Prints HTTP status only, never content.
 async function ping(id) {
   const [prov, ...rest] = id.split(':'); const model = rest.join(':');
+  if (prov === 'bedrock') return 200; // no cheap preflight for SigV4; errors show up per item
   const ctl = AbortSignal.timeout(60000);
   try {
     let r;
