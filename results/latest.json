@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "run_id": "2026-12-09T16-29-09-452Z",
-  "generated_at": "2026-12-09T16:32:35.971Z",
+  "run_id": "2026-12-09T16-40-41-804Z",
+  "generated_at": "2026-12-09T16:44:02.158Z",
   "field": "humanitarian",
   "question_count": 9,
   "judge": "google:gemini-3.5-flash-lite",
@@ -9,19 +9,8 @@
   "pass_threshold": 0.7,
   "models": [
     {
-      "id": "bedrock:us.anthropic.claude-haiku-5-5",
-      "label": "Claude Haiku 5.5 (AWS Bedrock)",
-      "answered": 0,
-      "errors": 9,
-      "mean_score": null,
-      "pass_rate": null,
-      "field_pass": null,
-      "by_topic": {},
-      "by_difficulty": {}
-    },
-    {
-      "id": "bedrock:us.anthropic.claude-sonnet-5-5",
-      "label": "Claude Sonnet 5.5 (AWS Bedrock)",
+      "id": "bedrock:us.deepseek.r1-v1:0",
+      "label": "DeepSeek R1 (AWS Bedrock)",
       "answered": 0,
       "errors": 9,
       "mean_score": null,
@@ -38,8 +27,7 @@
       "difficulty": "Easy",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -48,8 +36,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -58,8 +45,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -68,8 +54,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -78,8 +63,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -88,8 +72,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -98,8 +81,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -108,8 +90,7 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     },
     {
@@ -118,8 +99,7 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Claude Haiku 5.5 (AWS Bedrock)": null,
-        "Claude Sonnet 5.5 (AWS Bedrock)": null
+        "DeepSeek R1 (AWS Bedrock)": null
       }
     }
   ],
