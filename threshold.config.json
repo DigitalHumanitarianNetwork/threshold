@@ -219,6 +219,24 @@
       "price_out": 5
     },
     {
+      "id": "bedrock:us.anthropic.claude-haiku-5-5",
+      "label": "Claude Haiku 5.5 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.1,
+      "price_out": 0.5
+    },
+    {
+      "id": "bedrock:us.anthropic.claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 2,
+      "price_out": 10
+    },
+    {
       "id": "bedrock:us.anthropic.claude-sonnet-4-5-20250929-v1:0",
       "label": "Claude Sonnet 4.5 (AWS Bedrock)",
       "key": "bedrock",
