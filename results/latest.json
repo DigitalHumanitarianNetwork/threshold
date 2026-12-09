@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "run_id": "2026-12-09T15-01-18-649Z",
-  "generated_at": "2026-12-09T15:09:49.502Z",
+  "run_id": "2026-12-09T15-16-34-047Z",
+  "generated_at": "2026-12-09T15:38:05.986Z",
   "field": "humanitarian",
   "question_count": 9,
   "judge": "google:gemini-3.5-flash-lite",
@@ -9,72 +9,150 @@
   "pass_threshold": 0.7,
   "models": [
     {
-      "id": "bedrock:us.meta.llama4-maverick-17b-instruct-v1:0",
-      "label": "Llama 4 Maverick (AWS Bedrock)",
-      "answered": 0,
-      "errors": 9,
-      "mean_score": null,
-      "pass_rate": null,
-      "field_pass": null,
-      "by_topic": {},
-      "by_difficulty": {}
-    },
-    {
-      "id": "bedrock:us.meta.llama4-scout-17b-instruct-v1:0",
-      "label": "Llama 4 Scout (AWS Bedrock)",
-      "answered": 0,
-      "errors": 9,
-      "mean_score": null,
-      "pass_rate": null,
-      "field_pass": null,
-      "by_topic": {},
-      "by_difficulty": {}
-    },
-    {
-      "id": "bedrock:us.meta.llama3-3-70b-instruct-v1:0",
-      "label": "Llama 3.3 70B (AWS Bedrock)",
-      "answered": 0,
-      "errors": 9,
-      "mean_score": null,
-      "pass_rate": null,
-      "field_pass": null,
-      "by_topic": {},
-      "by_difficulty": {}
-    },
-    {
-      "id": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0",
-      "label": "Qwen3 235B (AWS Bedrock)",
-      "answered": 0,
-      "errors": 9,
-      "mean_score": null,
-      "pass_rate": null,
-      "field_pass": null,
-      "by_topic": {},
-      "by_difficulty": {}
-    },
-    {
-      "id": "bedrock:qwen.qwen3-32b-v1:0",
-      "label": "Qwen3 32B (AWS Bedrock)",
-      "answered": 9,
-      "errors": 0,
-      "mean_score": 0.4,
-      "pass_rate": 0.33,
+      "id": "bedrock:us.deepseek.r1-v1:0",
+      "label": "DeepSeek R1 (AWS Bedrock)",
+      "answered": 1,
+      "errors": 8,
+      "mean_score": 0.33,
+      "pass_rate": 0,
       "field_pass": false,
       "by_topic": {
         "Principles": {
-          "mean": 0.5,
+          "mean": 0.33,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 0.33,
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "bedrock:deepseek.v3.2",
+      "label": "DeepSeek V3.2 (AWS Bedrock)",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.61,
+      "pass_rate": 0.44,
+      "field_pass": false,
+      "by_topic": {
+        "Principles": {
+          "mean": 0,
           "n": 2
         },
         "Coordination": {
-          "mean": 0.38,
+          "mean": 0.68,
           "n": 2
         },
         "Funding and data": {
-          "mean": 0.34,
+          "mean": 0.59,
           "n": 2
         },
         "Standards": {
-          "mean": 0.1,
+          "mean": 1,
+          "n": 2
+        },
+        "Law": {
+          "mean": 1,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 0,
+          "n": 1
+        },
+        "Medium": {
+          "mean": 0.82,
+          "n": 6
+        },
+        "Hard": {
+          "mean": 0.3,
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "bedrock:mistral.mistral-large-2407-v1:0",
+      "label": "Mistral Large (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
+    },
+    {
+      "id": "bedrock:mistral.mistral-small-2402-v1:0",
+      "label": "Mistral Small (AWS Bedrock)",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.73,
+      "pass_rate": 0.56,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 2
+        },
+        "Coordination": {
+          "mean": 0.8,
+          "n": 2
+        },
+        "Funding and data": {
+          "mean": 0.54,
+          "n": 2
+        },
+        "Standards": {
+          "mean": 0.84,
+          "n": 2
+        },
+        "Law": {
+          "mean": 0.2,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 1,
+          "n": 1
+        },
+        "Medium": {
+          "mean": 0.66,
+          "n": 6
+        },
+        "Hard": {
+          "mean": 0.8,
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "bedrock:moonshot.kimi-k2-thinking",
+      "label": "Kimi K2 Thinking (AWS Bedrock)",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.91,
+      "pass_rate": 0.89,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 2
+        },
+        "Coordination": {
+          "mean": 0.88,
+          "n": 2
+        },
+        "Funding and data": {
+          "mean": 0.71,
+          "n": 2
+        },
+        "Standards": {
+          "mean": 1,
           "n": 2
         },
         "Law": {
@@ -88,11 +166,11 @@
           "n": 1
         },
         "Medium": {
-          "mean": 0.44,
+          "mean": 0.86,
           "n": 6
         },
         "Hard": {
-          "mean": 0,
+          "mean": 1,
           "n": 2
         }
       }
@@ -105,11 +183,11 @@
       "difficulty": "Easy",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 1
+        "DeepSeek R1 (AWS Bedrock)": 0.33,
+        "DeepSeek V3.2 (AWS Bedrock)": 0,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 1,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     },
     {
@@ -118,11 +196,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0.75
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 0.75,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 1,
+        "Kimi K2 Thinking (AWS Bedrock)": 0.75
       }
     },
     {
@@ -131,11 +209,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0.67
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 0.67,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 0.33,
+        "Kimi K2 Thinking (AWS Bedrock)": 0.67
       }
     },
     {
@@ -144,11 +222,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 0.5,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 0.75,
+        "Kimi K2 Thinking (AWS Bedrock)": 0.75
       }
     },
     {
@@ -157,11 +235,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0.2
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 1,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 1,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     },
     {
@@ -170,11 +248,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 1,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 0.67,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     },
     {
@@ -183,11 +261,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 1
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 1,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 0.2,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     },
     {
@@ -196,11 +274,11 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 0.6,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 0.6,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     },
     {
@@ -209,11 +287,11 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Llama 4 Maverick (AWS Bedrock)": null,
-        "Llama 4 Scout (AWS Bedrock)": null,
-        "Llama 3.3 70B (AWS Bedrock)": null,
-        "Qwen3 235B (AWS Bedrock)": null,
-        "Qwen3 32B (AWS Bedrock)": 0
+        "DeepSeek R1 (AWS Bedrock)": null,
+        "DeepSeek V3.2 (AWS Bedrock)": 0,
+        "Mistral Large (AWS Bedrock)": null,
+        "Mistral Small (AWS Bedrock)": 1,
+        "Kimi K2 Thinking (AWS Bedrock)": 1
       }
     }
   ],
