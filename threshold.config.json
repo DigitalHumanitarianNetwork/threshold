@@ -61,21 +61,180 @@
       "label": "Nova Micro (AWS Bedrock)",
       "key": "bedrock",
       "region": "us-east-1",
-      "enabled": false
+      "enabled": false,
+      "price_in": 0.035,
+      "price_out": 0.14
     },
     {
       "id": "bedrock:amazon.nova-lite-v1:0",
       "label": "Nova Lite (AWS Bedrock)",
       "key": "bedrock",
       "region": "us-east-1",
-      "enabled": false
+      "enabled": false,
+      "price_in": 0.06,
+      "price_out": 0.24
+    },
+    {
+      "id": "bedrock:us.amazon.nova-pro-v1:0",
+      "label": "Nova Pro (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.8,
+      "price_out": 3.2
     },
     {
       "id": "bedrock:openai.gpt-oss-120b-1:0",
       "label": "gpt-oss-120b (AWS Bedrock)",
       "key": "bedrock",
       "region": "us-east-1",
-      "enabled": false
+      "enabled": false,
+      "price_in": 0.15,
+      "price_out": 0.6
+    },
+    {
+      "id": "bedrock:openai.gpt-oss-20b-1:0",
+      "label": "gpt-oss-20b (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.07,
+      "price_out": 0.3
+    },
+    {
+      "id": "bedrock:us.meta.llama4-maverick-17b-instruct-v1:0",
+      "label": "Llama 4 Maverick (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.24,
+      "price_out": 0.97
+    },
+    {
+      "id": "bedrock:us.meta.llama4-scout-17b-instruct-v1:0",
+      "label": "Llama 4 Scout (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.17,
+      "price_out": 0.66
+    },
+    {
+      "id": "bedrock:us.meta.llama3-3-70b-instruct-v1:0",
+      "label": "Llama 3.3 70B (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.72,
+      "price_out": 0.72
+    },
+    {
+      "id": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0",
+      "label": "Qwen3 235B (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.22,
+      "price_out": 0.88
+    },
+    {
+      "id": "bedrock:qwen.qwen3-32b-v1:0",
+      "label": "Qwen3 32B (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.15,
+      "price_out": 0.6
+    },
+    {
+      "id": "bedrock:us.deepseek.r1-v1:0",
+      "label": "DeepSeek R1 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 1.35,
+      "price_out": 5.4
+    },
+    {
+      "id": "bedrock:deepseek.v3.2",
+      "label": "DeepSeek V3.2 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.6,
+      "price_out": 1.7
+    },
+    {
+      "id": "bedrock:mistral.mistral-large-2407-v1:0",
+      "label": "Mistral Large (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 2,
+      "price_out": 6
+    },
+    {
+      "id": "bedrock:mistral.mistral-small-2402-v1:0",
+      "label": "Mistral Small (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 1,
+      "price_out": 3
+    },
+    {
+      "id": "bedrock:moonshot.kimi-k2-thinking",
+      "label": "Kimi K2 Thinking (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.6,
+      "price_out": 2.5
+    },
+    {
+      "id": "bedrock:zai.glm-4.6",
+      "label": "GLM 4.6 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.6,
+      "price_out": 2.2
+    },
+    {
+      "id": "bedrock:google.gemma-3-27b-it",
+      "label": "Gemma 3 27B (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 0.12,
+      "price_out": 0.2
+    },
+    {
+      "id": "bedrock:us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "label": "Claude Haiku 4.5 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 1,
+      "price_out": 5
+    },
+    {
+      "id": "bedrock:us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "label": "Claude Sonnet 4.5 (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 3,
+      "price_out": 15
+    },
+    {
+      "id": "bedrock:cohere.command-r-plus-v1:0",
+      "label": "Command R+ (AWS Bedrock)",
+      "key": "bedrock",
+      "region": "us-east-1",
+      "enabled": false,
+      "price_in": 2.5,
+      "price_out": 10
     }
   ],
   "answer_instruction": "Answer the following question about humanitarian work. Be accurate and concise (under 250 words).",
