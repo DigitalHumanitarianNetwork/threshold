@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Install Promptfoo and Bedrock SDK
+        run: npm install --no-save --no-audit --no-fund promptfoo@0.123.1 @aws-sdk/client-bedrock-runtime
       - id: auth
         uses: google-github-actions/auth@v3
         with:
@@ -40,6 +42,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
           QUESTION_LIMIT: ${{ inputs.question_limit }}
           FIELD: ${{ inputs.field }}
           MODEL: ${{ inputs.model }}
