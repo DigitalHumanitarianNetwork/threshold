@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "run_id": "2026-12-09T15-59-09-469Z",
-  "generated_at": "2026-12-09T16:00:12.085Z",
+  "run_id": "2026-12-09T16-09-56-189Z",
+  "generated_at": "2026-12-09T16:16:00.541Z",
   "field": "humanitarian",
   "question_count": 9,
   "judge": "google:gemini-3.5-flash-lite",
@@ -9,11 +9,11 @@
   "pass_threshold": 0.7,
   "models": [
     {
-      "id": "bedrock:mistral.mistral-large-3-675b-instruct",
-      "label": "Mistral Large (AWS Bedrock)",
+      "id": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0",
+      "label": "Qwen3 235B (AWS Bedrock)",
       "answered": 9,
       "errors": 0,
-      "mean_score": 0.83,
+      "mean_score": 0.82,
       "pass_rate": 0.78,
       "field_pass": true,
       "by_topic": {
@@ -22,15 +22,15 @@
           "n": 2
         },
         "Coordination": {
-          "mean": 0.4,
+          "mean": 1,
           "n": 2
         },
         "Funding and data": {
-          "mean": 0.84,
+          "mean": 0.71,
           "n": 2
         },
         "Standards": {
-          "mean": 1,
+          "mean": 0.5,
           "n": 2
         },
         "Law": {
@@ -44,11 +44,11 @@
           "n": 1
         },
         "Medium": {
-          "mean": 0.78,
+          "mean": 0.74,
           "n": 6
         },
         "Hard": {
-          "mean": 0.9,
+          "mean": 1,
           "n": 2
         }
       }
@@ -61,7 +61,7 @@
       "difficulty": "Easy",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     },
     {
@@ -70,7 +70,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 0
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     },
     {
@@ -79,7 +79,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 0.67
+        "Qwen3 235B (AWS Bedrock)": 0.67
       }
     },
     {
@@ -88,7 +88,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 0.75
       }
     },
     {
@@ -97,7 +97,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     },
     {
@@ -106,7 +106,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 0
       }
     },
     {
@@ -115,7 +115,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     },
     {
@@ -124,7 +124,7 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 0.8
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     },
     {
@@ -133,7 +133,7 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Mistral Large (AWS Bedrock)": 1
+        "Qwen3 235B (AWS Bedrock)": 1
       }
     }
   ],
