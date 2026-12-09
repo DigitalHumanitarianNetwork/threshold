@@ -43,7 +43,7 @@ console.log(`Questions loaded: ${qs.length}`);
 if (!qs.length) throw new Error('No questions found');
 
 // --- 2. build the Promptfoo config in the runner temp dir (never committed)
-const models = cfg.models.filter((m) => m.enabled !== false || (m.key === 'bedrock' && (process.env.MODEL || '').split(',').map((t) => t.trim()).includes(m.id))).filter((m) => {
+const models = cfg.models.filter((m) => m.enabled !== false || (process.env.MODEL || '').split(',').map((t) => t.trim()).includes(m.id)).filter((m) => {
   const k = m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!k) console.log(`Skipping ${m.label}: no key`);
   return !!k;
@@ -130,7 +130,7 @@ for (let pass = 0; pass < 3 && pending.length; pass++) {
   const badIds = new Set();
   for (const x of rs) {
     const id = x.vars?.id ?? x.testCase?.vars?.id;
-    const bad = !!x.error || !x.response?.output;
+    const bad = !x.response?.output || (!!x.error && typeof x.gradingResult?.score !== 'number'); // a graded answer below the pass line is a real score, not an error
     const k = id + '|' + (x.provider?.label ?? x.provider?.id ?? x.provider);
     const prev = keep.get(k);
     if (!prev || !bad || prev.bad) keep.set(k, { x, bad });
@@ -161,7 +161,7 @@ function errClass(x) {
 for (const x of results) {
   const id = x.vars?.id ?? x.testCase?.vars?.id;
   const m = label(x.provider);
-  const err = !!x.error || !x.response?.output;
+  const err = !x.response?.output || (!!x.error && typeof x.gradingResult?.score !== 'number');
   if (err) console.log('Item error', id, m, errClass(x));
   const tu = x.response?.tokenUsage; if (tu) { const t = (tok[m] ??= { i: 0, o: 0 }); t.i += tu.prompt || 0; t.o += tu.completion || 0; }
   const score = err ? null : (x.gradingResult?.score ?? x.score ?? null);
