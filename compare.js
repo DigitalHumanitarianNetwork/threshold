@@ -39,11 +39,12 @@ T.load().then(function(all){
   window.addEventListener('afterprint',function(){document.title=oldTitle;});
   document.getElementById('btn-pdf').onclick=function(){window.print();};
   function boxes(){return Array.prototype.slice.call(box.querySelectorAll('input'));}
-  function sel(){var s=boxes().filter(function(c){return c.checked;}).map(function(c){return c.value;});return order.map(function(o){return o.l;}).filter(function(l){return s.indexOf(l)>=0;});}
+  function sel(){var s=boxes().filter(function(c){return c.checked;}).map(function(c){return c.value;});var sb=document.getElementById('sortby').value,ms=function(l){var v=L.by[l].model.mean_score;return v==null?-1:v;};return order.map(function(o){return o.l;}).filter(function(l){return s.indexOf(l)>=0;}).sort(function(a,b){return sb==='name'?a.localeCompare(b,undefined,{sensitivity:'base'}):(ms(b)-ms(a))||a.localeCompare(b,undefined,{sensitivity:'base'});});}
   function setAll(fn){boxes().forEach(function(c,i){c.checked=fn(i);});draw();}
   document.getElementById('btn-recent').onclick=function(){setAll(function(i){return i<MAXDEF;});};
   document.getElementById('btn-all').onclick=function(){setAll(function(){return true;});};
   document.getElementById('btn-none').onclick=function(){setAll(function(){return false;});};
+  document.getElementById('sortby').onchange=function(){draw();};
   tsel.onchange=function(){curTopic=tsel.value;wantParam=null;setup(false);};
   function draw(){
     var ls=sel(),idx=function(l){return L.labels.indexOf(l);};

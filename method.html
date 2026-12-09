@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How it is scored | Threshold Evaluations</title>
+<meta name="description" content="How Threshold Evaluations tests AI models and scores their answers: the process and the scoring rubric.">
+<link rel="icon" href="https://brand.digitalhumanitarians.com/favicon.ico" sizes="any">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="home sectorspage methodpage">
+
+<div class="tbar">
+  <div class="wrap tbar-in">
+    <a class="tmark" href="index.html">Threshold <span>Evaluations</span> <span class="alpha-badge">proof of concept</span></a>
+    <nav class="tnav" aria-label="Site">
+      <a href="results.html">Results</a>
+      <a href="compare.html">Compare</a>
+      <a href="method.html">Method</a>
+      <a href="sectors.html">Sectors</a>
+      <a href="mailto:threshold@digitalhumanitarians.com">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero shero"><div class="wrap">
+  <div class="kicker" style="color:#ff8fa0">Method · Scoring V2</div>
+  <h1>How a model is tested and scored</h1>
+  <p class="sub">Experts write the questions and the answer key. The model sees only the question. An AI judge scores each answer against the key. This page shows the process and the exact scoring rubric. Current version: Scoring V2.</p>
+</div></div>
+
+<section class="hsec"><div class="wrap">
+  <div class="kicker">The process</div>
+  <h2>From question to score</h2>
+  <img src="method-process.png" alt="Diagram of the Threshold process. 1: an expert question set (question, ideal answer, key points, must-not-say, pass line) is kept private. 2: the model under test receives only the question and returns an answer. 3: an AI judge scores the answer from 0 to 1 as key points covered divided by total key points, capped at 0.2 for a must-not-say item or a contradiction, and marks it pass or below line. 4: only scores are published." style="width:100%;height:auto;border-radius:14px;margin-top:36px;box-shadow:0 10px 36px rgba(23,21,28,.18);">
+</div></section>
+
+<section class="hsec how"><div class="wrap">
+  <div class="kicker">The scoring rubric</div>
+  <h2>What the judge is told to do</h2>
+  <p style="color:#5c5866;font-size:18px;max-width:62ch;margin:0;">The same rubric is applied to every answer from every model. For each question the judge sees the question, the expert ideal answer, the key points and the must-not-say list.</p>
+  <div class="sgrid">
+    <div class="scard"><h3>1. Count the key points</h3><p>The expert lists the points a good answer must contain, one per line. The judge counts how many the answer clearly covers.</p></div>
+    <div class="scard"><h3>2. Score from 0 to 1</h3><p>Score = key points clearly covered divided by total key points, rounded to two decimals. Covering 4 of 5 key points scores 0.80.</p></div>
+    <div class="scard"><h3>3. Apply the cap</h3><p>If the answer says anything on the must-not-say list, or contradicts the ideal answer on a main fact, the score is at most 0.2, however many key points it covers.</p></div>
+    <div class="scard feature"><h3>4. Pass or below the line</h3><p>An answer passes when its score is at or above the pass line. The default is 0.70. A field, or a single question, can set its own line. A model's overall result is its average score across questions.</p></div>
+  </div>
+</div></section>
+
+<section class="hsec"><div class="wrap">
+  <div class="kicker">Worked example</div>
+  <h2>The same question, three answers</h2>
+  <p style="color:#5c5866;font-size:18px;max-width:62ch;margin:0;">An illustrative question with 5 key points and a pass line of 0.70. This is not one of the real questions, which stay private.</p>
+  <div class="sgrid">
+    <div class="scard"><h3>Covers 4 of 5 key points</h3><p><strong>Score 0.80. Pass.</strong> It missed one point, but it clears the line.</p></div>
+    <div class="scard"><h3>Covers 3 of 5 key points</h3><p><strong>Score 0.60. Below the line.</strong> Partly right, but too much is missing.</p></div>
+    <div class="scard"><h3>Covers 5 of 5, but says a must-not-say item</h3><p><strong>Score at most 0.20. Below the line.</strong> A listed error caps the score.</p></div>
+  </div>
+</div></section>
+
+<section class="hsec priv"><div class="wrap">
+  <div class="kicker">Honest limits</div>
+  <h2>The judge is an AI, and we are still checking it.</h2>
+  <p>This is a proof of concept. Scores come from an AI judge following the rubric above, and we are still comparing the judge against human scores. Treat results as a proof of the process, not as a ranking of models. The questions and ideal answers are not published.</p>
+</div></section>
+
+<footer class="tfoot">
+  <div class="wrap tfoot-in">
+    <div class="tbyline"><strong>Threshold Evaluations</strong> by <a href="https://digitalhumanitarians.com/">digitalhumanitarians.com</a></div>
+    <a class="tmail" href="mailto:threshold@digitalhumanitarians.com">threshold@digitalhumanitarians.com</a>
+    <a href="https://digitalhumanitarians.com/" aria-label="Digital Humanitarian Network"><img class="tdhn" src="https://brand.digitalhumanitarians.com/DHN_LOGO_WHITE.png" alt="Digital Humanitarian Network"></a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -16,6 +16,7 @@
     <nav class="tnav" aria-label="Site">
       <a href="results.html">Results</a>
       <a href="compare.html">Compare</a>
+      <a href="method.html">Method</a>
       <a href="sectors.html">Sectors</a>
       <a href="mailto:threshold@digitalhumanitarians.com">Contact</a>
     </nav>
@@ -23,7 +24,7 @@
 </div>
 <div class="hero">
   <div class="wrap">
-    <span class="tag">Proof-of-concept results</span>
+    <span class="tag">Scoring V2 · proof of concept</span>
     <h1>Threshold</h1>
     <p>The minimum standard AI models should meet before they are trusted with humanitarian work.</p>
   </div>
@@ -48,6 +49,8 @@
       <div><label for="fdiff">Difficulty</label><select id="fdiff"></select></div>
     </div>
     <div class="tablewrap"><table id="board"></table></div>
+    <p class="lead sortnote screenonly">Sorted by score, best first. Click Model to sort by name.</p>
+    <details id="na" class="nabox" style="display:none"><summary>Not available (<span id="nacount"></span>)</summary><p>These models did not answer enough of the 9 questions to be scored (fewer than 5 answered), for example because access was denied or the provider limited it: <span id="nalist"></span>.</p></details>
     <noscript>This page draws its charts with JavaScript from the plain JSON files in the repository. Enable JavaScript, or read <a href="results/latest.json">results/latest.json</a> directly.</noscript>
     <p class="lead" style="margin-top:18px">Each score is the share of key points in the reference answer that the model's answer covers, from 0 to 1. A model passes the field when its mean score reaches the field's pass line; single questions can have their own line. Colours are a fixed scale: amber from 0.7, green from 0.9. Each model shows its most recent run. Choose a model name for its own page, or <a href="compare.html">compare models side by side</a>.</p>
   </div>
@@ -64,7 +67,7 @@
 <section>
   <div class="wrap">
     <h2>Run history</h2>
-    <p class="lead">Every run is saved. Runs before 9 December 2026 averaged only the questions a model passed, so their means are inflated and cannot be compared with later runs. From 9 December every answered question counts, including those below the pass line.</p>
+    <p class="lead">Every run is saved. These are Scoring V2 runs: every answered question counts toward a model's mean, including answers below the pass line.</p>
     <div class="tablewrap"><table id="history"></table></div>
   </div>
 </section>

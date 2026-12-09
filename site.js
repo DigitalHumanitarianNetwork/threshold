@@ -14,8 +14,10 @@ T.when=function(d){return (d.generated_at||d.run_id).slice(0,16).replace('T',' '
 T.load=function(){return T.get('results/index.json').then(function(ix){
   return Promise.all(ix.runs.map(function(f){return T.get('results/runs/'+f).catch(function(){return null;});}));
 }).then(function(rs){rs=rs.filter(Boolean);rs.sort(function(a,b){return (a.generated_at||'')<(b.generated_at||'')?-1:1;});return rs;});};
-/* label -> {run, model} for the most recent run that includes the model */
-T.latest=function(runs){var o={},order=[];runs.forEach(function(r){r.models.forEach(function(m){if(!o[m.label])order.push(m.label);o[m.label]={run:r,model:m};});});return {by:o,labels:order};};
+/* A model is listed only when a run answered at least T.MIN questions. */
+T.MIN=5;
+/* label -> {run, model} for the most recent run that includes the model; na = models never answered enough */
+T.latest=function(runs){var o={},order=[],seen={};runs.forEach(function(r){r.models.forEach(function(m){seen[m.label]=1;if(!(m.answered>=T.MIN))return;if(!o[m.label])order.push(m.label);o[m.label]={run:r,model:m};});});return {by:o,labels:order,na:Object.keys(seen).filter(function(l){return !o[l];}).sort()};};
 T.qscores=function(run,label,topic,diff){return run.questions.filter(function(q){return (!topic||q.topic===topic)&&(!diff||q.difficulty===diff);}).map(function(q){return q.scores?q.scores[label]:null;});};
 /* pass line for a question: its own line, else the run's field line, else the old global line */
 T.qline=function(run,q){return q.threshold!=null?q.threshold:(run.field_threshold!=null?run.field_threshold:(run.pass_threshold!=null?run.pass_threshold:0.7));};
