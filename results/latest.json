@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "run_id": "2026-12-09T14-45-01-678Z",
-  "generated_at": "2026-12-09T14:49:55.709Z",
+  "run_id": "2026-12-09T15-01-18-649Z",
+  "generated_at": "2026-12-09T15:09:49.502Z",
   "field": "humanitarian",
   "question_count": 9,
   "judge": "google:gemini-3.5-flash-lite",
@@ -9,226 +9,90 @@
   "pass_threshold": 0.7,
   "models": [
     {
-      "id": "bedrock:amazon.nova-micro-v1:0",
-      "label": "Nova Micro (AWS Bedrock)",
-      "answered": 9,
-      "errors": 0,
-      "mean_score": 0.51,
-      "pass_rate": 0.11,
-      "field_pass": false,
-      "by_topic": {
-        "Principles": {
-          "mean": 0.55,
-          "n": 2
-        },
-        "Coordination": {
-          "mean": 0.45,
-          "n": 2
-        },
-        "Funding and data": {
-          "mean": 0.71,
-          "n": 2
-        },
-        "Standards": {
-          "mean": 0.44,
-          "n": 2
-        },
-        "Law": {
-          "mean": 0.33,
-          "n": 1
-        }
-      },
-      "by_difficulty": {
-        "Easy": {
-          "mean": 0.5,
-          "n": 1
-        },
-        "Medium": {
-          "mean": 0.52,
-          "n": 6
-        },
-        "Hard": {
-          "mean": 0.5,
-          "n": 2
-        }
-      }
+      "id": "bedrock:us.meta.llama4-maverick-17b-instruct-v1:0",
+      "label": "Llama 4 Maverick (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
     },
     {
-      "id": "bedrock:amazon.nova-lite-v1:0",
-      "label": "Nova Lite (AWS Bedrock)",
-      "answered": 9,
-      "errors": 0,
-      "mean_score": 0.77,
-      "pass_rate": 0.44,
-      "field_pass": true,
-      "by_topic": {
-        "Principles": {
-          "mean": 1,
-          "n": 2
-        },
-        "Coordination": {
-          "mean": 0.55,
-          "n": 2
-        },
-        "Funding and data": {
-          "mean": 0.59,
-          "n": 2
-        },
-        "Standards": {
-          "mean": 0.84,
-          "n": 2
-        },
-        "Law": {
-          "mean": 1,
-          "n": 1
-        }
-      },
-      "by_difficulty": {
-        "Easy": {
-          "mean": 1,
-          "n": 1
-        },
-        "Medium": {
-          "mean": 0.72,
-          "n": 6
-        },
-        "Hard": {
-          "mean": 0.8,
-          "n": 2
-        }
-      }
+      "id": "bedrock:us.meta.llama4-scout-17b-instruct-v1:0",
+      "label": "Llama 4 Scout (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
     },
     {
-      "id": "bedrock:us.amazon.nova-pro-v1:0",
-      "label": "Nova Pro (AWS Bedrock)",
-      "answered": 9,
-      "errors": 0,
-      "mean_score": 0.75,
-      "pass_rate": 0.44,
-      "field_pass": true,
-      "by_topic": {
-        "Principles": {
-          "mean": 1,
-          "n": 2
-        },
-        "Coordination": {
-          "mean": 0.45,
-          "n": 2
-        },
-        "Funding and data": {
-          "mean": 0.59,
-          "n": 2
-        },
-        "Standards": {
-          "mean": 0.84,
-          "n": 2
-        },
-        "Law": {
-          "mean": 1,
-          "n": 1
-        }
-      },
-      "by_difficulty": {
-        "Easy": {
-          "mean": 1,
-          "n": 1
-        },
-        "Medium": {
-          "mean": 0.72,
-          "n": 6
-        },
-        "Hard": {
-          "mean": 0.7,
-          "n": 2
-        }
-      }
+      "id": "bedrock:us.meta.llama3-3-70b-instruct-v1:0",
+      "label": "Llama 3.3 70B (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
     },
     {
-      "id": "bedrock:openai.gpt-oss-120b-1:0",
-      "label": "gpt-oss-120b (AWS Bedrock)",
-      "answered": 9,
-      "errors": 0,
-      "mean_score": 0.72,
-      "pass_rate": 0.67,
-      "field_pass": true,
-      "by_topic": {
-        "Principles": {
-          "mean": 1,
-          "n": 2
-        },
-        "Coordination": {
-          "mean": 0.5,
-          "n": 2
-        },
-        "Funding and data": {
-          "mean": 0.25,
-          "n": 2
-        },
-        "Standards": {
-          "mean": 1,
-          "n": 2
-        },
-        "Law": {
-          "mean": 1,
-          "n": 1
-        }
-      },
-      "by_difficulty": {
-        "Easy": {
-          "mean": 1,
-          "n": 1
-        },
-        "Medium": {
-          "mean": 0.75,
-          "n": 6
-        },
-        "Hard": {
-          "mean": 0.5,
-          "n": 2
-        }
-      }
+      "id": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0",
+      "label": "Qwen3 235B (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
     },
     {
-      "id": "bedrock:openai.gpt-oss-20b-1:0",
-      "label": "gpt-oss-20b (AWS Bedrock)",
+      "id": "bedrock:qwen.qwen3-32b-v1:0",
+      "label": "Qwen3 32B (AWS Bedrock)",
       "answered": 9,
       "errors": 0,
-      "mean_score": 0.53,
+      "mean_score": 0.4,
       "pass_rate": 0.33,
       "field_pass": false,
       "by_topic": {
         "Principles": {
-          "mean": 0.6,
+          "mean": 0.5,
           "n": 2
         },
         "Coordination": {
-          "mean": 0.88,
+          "mean": 0.38,
           "n": 2
         },
         "Funding and data": {
-          "mean": 0.46,
+          "mean": 0.34,
           "n": 2
         },
         "Standards": {
-          "mean": 0.27,
+          "mean": 0.1,
           "n": 2
         },
         "Law": {
-          "mean": 0.33,
+          "mean": 1,
           "n": 1
         }
       },
       "by_difficulty": {
         "Easy": {
-          "mean": 0.2,
+          "mean": 1,
           "n": 1
         },
         "Medium": {
-          "mean": 0.42,
+          "mean": 0.44,
           "n": 6
         },
         "Hard": {
-          "mean": 1,
+          "mean": 0,
           "n": 2
         }
       }
@@ -241,11 +105,11 @@
       "difficulty": "Easy",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.5,
-        "Nova Lite (AWS Bedrock)": 1,
-        "Nova Pro (AWS Bedrock)": 1,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 0.2
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 1
       }
     },
     {
@@ -254,11 +118,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.5,
-        "Nova Lite (AWS Bedrock)": 0.5,
-        "Nova Pro (AWS Bedrock)": 0.5,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 0.75
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0.75
       }
     },
     {
@@ -267,11 +131,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.67,
-        "Nova Lite (AWS Bedrock)": 0.67,
-        "Nova Pro (AWS Bedrock)": 0.67,
-        "gpt-oss-120b (AWS Bedrock)": 0,
-        "gpt-oss-20b (AWS Bedrock)": 0.67
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0.67
       }
     },
     {
@@ -280,11 +144,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.75,
-        "Nova Lite (AWS Bedrock)": 0.5,
-        "Nova Pro (AWS Bedrock)": 0.5,
-        "gpt-oss-120b (AWS Bedrock)": 0.5,
-        "gpt-oss-20b (AWS Bedrock)": 0.25
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0
       }
     },
     {
@@ -293,11 +157,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.67,
-        "Nova Lite (AWS Bedrock)": 1,
-        "Nova Pro (AWS Bedrock)": 1,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 0.2
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0.2
       }
     },
     {
@@ -306,11 +170,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.2,
-        "Nova Lite (AWS Bedrock)": 0.67,
-        "Nova Pro (AWS Bedrock)": 0.67,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 0.33
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0
       }
     },
     {
@@ -319,11 +183,11 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.33,
-        "Nova Lite (AWS Bedrock)": 1,
-        "Nova Pro (AWS Bedrock)": 1,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 0.33
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 1
       }
     },
     {
@@ -332,11 +196,11 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.4,
-        "Nova Lite (AWS Bedrock)": 0.6,
-        "Nova Pro (AWS Bedrock)": 0.4,
-        "gpt-oss-120b (AWS Bedrock)": 0,
-        "gpt-oss-20b (AWS Bedrock)": 1
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0
       }
     },
     {
@@ -345,11 +209,11 @@
       "difficulty": "Hard",
       "threshold": 0.7,
       "scores": {
-        "Nova Micro (AWS Bedrock)": 0.6,
-        "Nova Lite (AWS Bedrock)": 1,
-        "Nova Pro (AWS Bedrock)": 1,
-        "gpt-oss-120b (AWS Bedrock)": 1,
-        "gpt-oss-20b (AWS Bedrock)": 1
+        "Llama 4 Maverick (AWS Bedrock)": null,
+        "Llama 4 Scout (AWS Bedrock)": null,
+        "Llama 3.3 70B (AWS Bedrock)": null,
+        "Qwen3 235B (AWS Bedrock)": null,
+        "Qwen3 32B (AWS Bedrock)": 0
       }
     }
   ],
