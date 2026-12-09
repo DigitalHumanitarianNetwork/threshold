@@ -21,9 +21,10 @@ T.load().then(function(all){
     order.forEach(function(o){var lb=T.el('label');var cb=T.el('input',{type:'checkbox',value:o.l});cb.checked=want.indexOf(o.l)>=0;cb.onchange=draw;
       var sw=T.el('span',{'class':'sw'});sw.style.background=T.PAL[L.labels.indexOf(o.l)%T.PAL.length];
       lb.appendChild(cb);lb.appendChild(document.createTextNode(' '));lb.appendChild(sw);lb.appendChild(document.createTextNode(o.l));box.appendChild(lb);});
-    document.getElementById('intro').textContent=L.labels.length===1?'Only one model has been tested on this topic so far, so there is nothing to compare yet. More models will appear here as they are added.':'Tick the models to show. The '+MAXDEF+' most recently tested are shown by default. Each model uses its most recent run.';
+    document.getElementById('intro').textContent=L.labels.length===1?'Only one model has been tested on this topic so far, so there is nothing to compare yet. More models will appear here as they are added.':'Search for models to add them to the comparison. The '+MAXDEF+' most recently tested are shown by default. Each model uses its most recent run.';
     document.getElementById('tools').style.display=L.labels.length>MAXDEF?'':'none';
     document.getElementById('qtitle').textContent=cap(curTopic);
+    buildPick();
     draw();
   }
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -51,7 +52,7 @@ T.load().then(function(all){
     printInfo(ls);
     cnt.textContent='Showing '+ls.length+' of '+L.labels.length+' models';
     var st=document.getElementById('stats');T.clear(st);
-    if(!ls.length)st.appendChild(T.el('p',{'class':'lead'},'No models selected. Tick at least one model above.'));
+    if(!ls.length)st.appendChild(T.el('p',{'class':'lead'},'No models selected. Search above to add one.'));
     ls.forEach(function(l){var m=L.by[l].model,s=T.el('div',{'class':'stat'});s.style.borderTopColor=T.PAL[idx(l)%T.PAL.length];s.appendChild(T.el('b',null,T.fmt(m.mean_score)));var sp=T.el('span');sp.appendChild(T.mlink(l));sp.appendChild(document.createTextNode(': mean, '+m.answered+' of '+L.by[l].run.question_count+' scored'));s.appendChild(sp);st.appendChild(s);});
     [['topic','topic'],['diff','difficulty']].forEach(function(p){var bx=document.getElementById(p[0]);T.clear(bx);
       T.uniq(runs,p[1]).forEach(function(g){var grp=T.el('div',{'class':'grp'});grp.appendChild(T.el('b',null,g));var bars=T.el('div',{'class':'bars'});
@@ -60,6 +61,52 @@ T.load().then(function(all){
     var qs={};ls.forEach(function(l){L.by[l].run.questions.forEach(function(q){qs[q.id]=q;});});
     Object.keys(qs).sort().forEach(function(id){var q=qs[id],tr=T.el('tr');tr.appendChild(T.el('td',null,q.id));tr.appendChild(T.el('td',null,q.topic));tr.appendChild(T.el('td',null,q.difficulty));
       ls.forEach(function(l){var qq=L.by[l].run.questions.filter(function(x){return x.id===id;})[0];var s=qq&&qq.scores?qq.scores[l]:null;var td=T.el('td');if(s==null)td.appendChild(T.el('span',{'class':'nos'},'no score'));else td.appendChild(T.chip(s));tr.appendChild(td);});t.appendChild(tr);});
+    renderChips();
+  }
+  /* Search-and-chips model picker: the tick boxes in #checks stay the state store, hidden by CSS */
+  var pickHost=null,pickChips=null,pickInput=null,pickList=null;
+  function entries(){return boxes().map(function(cb){var sw=cb.parentNode.querySelector('.sw');return {label:cb.value,color:sw?sw.style.background:'#434341',cb:cb};});}
+  function renderChips(){
+    if(!pickChips)return;
+    T.clear(pickChips);
+    var s=entries().filter(function(e){return e.cb.checked;});
+    if(!s.length){pickChips.appendChild(T.el('div',{'class':'cmp-empty'},'No models selected yet. Search below to add one.'));return;}
+    s.forEach(function(e){
+      var c=T.el('span',{'class':'cmp-chip'});
+      var sw=T.el('span',{'class':'sw'});sw.style.background=e.color;
+      c.appendChild(sw);c.appendChild(document.createTextNode(e.label));
+      var x=T.el('button',{type:'button','class':'cmp-x','aria-label':'Remove '+e.label},'\u00d7');
+      x.onclick=function(){e.cb.checked=false;draw();};
+      c.appendChild(x);pickChips.appendChild(c);
+    });
+  }
+  function fillPickList(){
+    T.clear(pickList);
+    var q=pickInput.value.trim().toLowerCase();
+    var items=entries().filter(function(e){return !e.cb.checked&&(!q||e.label.toLowerCase().indexOf(q)>=0);});
+    if(!items.length){pickList.appendChild(T.el('div',{'class':'cmp-none'},q?'No models match.':'All models are already selected.'));return;}
+    items.forEach(function(e){
+      var it=T.el('div',{'class':'cmp-item'});
+      var sw=T.el('span',{'class':'sw'});sw.style.background=e.color;
+      it.appendChild(sw);it.appendChild(document.createTextNode(e.label));
+      it.onmousedown=function(ev){ev.preventDefault();e.cb.checked=true;pickInput.value='';fillPickList();draw();};
+      pickList.appendChild(it);
+    });
+  }
+  function buildPick(){
+    if(pickHost){fillPickList();return;}
+    pickHost=T.el('div',{'class':'cmp'});
+    pickChips=T.el('div',{'class':'cmp-chips'});
+    var swrap=T.el('div',{'class':'cmp-search'});
+    pickInput=T.el('input',{type:'text',placeholder:'Search models, e.g. Gemini',autocomplete:'off','aria-label':'Search models to add'});
+    pickList=T.el('div',{'class':'cmp-list'});
+    pickInput.addEventListener('focus',function(){fillPickList();pickList.classList.add('open');});
+    pickInput.addEventListener('input',function(){fillPickList();pickList.classList.add('open');});
+    pickInput.addEventListener('blur',function(){setTimeout(function(){pickList.classList.remove('open');},150);});
+    document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.cmp-search'))pickList.classList.remove('open');});
+    swrap.appendChild(pickInput);swrap.appendChild(pickList);
+    pickHost.appendChild(pickChips);pickHost.appendChild(swrap);
+    box.parentNode.insertBefore(pickHost,box);
   }
   setup(true);
 }).catch(T.fail);
