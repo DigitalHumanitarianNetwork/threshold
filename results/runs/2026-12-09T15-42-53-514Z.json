@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "run_id": "2026-12-09T15-42-53-514Z",
+  "generated_at": "2026-12-09T15:49:59.808Z",
+  "field": "humanitarian",
+  "question_count": 9,
+  "judge": "google:gemini-3.5-flash-lite",
+  "field_threshold": 0.7,
+  "pass_threshold": 0.7,
+  "models": [
+    {
+      "id": "bedrock:zai.glm-4.6",
+      "label": "GLM 4.6 (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
+    },
+    {
+      "id": "bedrock:google.gemma-3-27b-it",
+      "label": "Gemma 3 27B (AWS Bedrock)",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.77,
+      "pass_rate": 0.44,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 2
+        },
+        "Coordination": {
+          "mean": 0.55,
+          "n": 2
+        },
+        "Funding and data": {
+          "mean": 0.59,
+          "n": 2
+        },
+        "Standards": {
+          "mean": 0.84,
+          "n": 2
+        },
+        "Law": {
+          "mean": 1,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 1,
+          "n": 1
+        },
+        "Medium": {
+          "mean": 0.72,
+          "n": 6
+        },
+        "Hard": {
+          "mean": 0.8,
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "bedrock:us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "label": "Claude Haiku 4.5 (AWS Bedrock)",
+      "answered": 1,
+      "errors": 8,
+      "mean_score": 1,
+      "pass_rate": 1,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "bedrock:us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "label": "Claude Sonnet 4.5 (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
+    },
+    {
+      "id": "bedrock:cohere.command-r-plus-v1:0",
+      "label": "Command R+ (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Principles",
+      "difficulty": "Easy",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 1,
+        "Claude Haiku 4.5 (AWS Bedrock)": 1,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q002",
+      "topic": "Coordination",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 0.5,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q003",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 0.67,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q004",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 0.5,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q005",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 0.67,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q006",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 1,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q007",
+      "topic": "Law",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 1,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q008",
+      "topic": "Coordination",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 0.6,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q009",
+      "topic": "Principles",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "GLM 4.6 (AWS Bedrock)": null,
+        "Gemma 3 27B (AWS Bedrock)": 1,
+        "Claude Haiku 4.5 (AWS Bedrock)": null,
+        "Claude Sonnet 4.5 (AWS Bedrock)": null,
+        "Command R+ (AWS Bedrock)": null
+      }
+    }
+  ],
+  "note": "Aggregate scores only. Question text, ideal answers and raw answers are private."
+}
