@@ -43,18 +43,19 @@ console.log(`Questions loaded: ${qs.length}`);
 if (!qs.length) throw new Error('No questions found');
 
 // --- 2. build the Promptfoo config in the runner temp dir (never committed)
-const models = cfg.models.filter((m) => m.enabled !== false || (m.key === 'bedrock' && m.id === (process.env.MODEL || '').trim())).filter((m) => {
+const models = cfg.models.filter((m) => m.enabled !== false || (m.key === 'bedrock' && (process.env.MODEL || '').split(',').map((t) => t.trim()).includes(m.id))).filter((m) => {
   const k = m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!k) console.log(`Skipping ${m.label}: no key`);
   return !!k;
 });
 const cfBase = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1`;
-const onlyModel = (process.env.MODEL || '').trim();
-if (onlyModel) {
-  const pick = models.filter((m) => m.id === onlyModel);
-  if (!pick.length) throw new Error(`Requested model is not in the config or has no key: ${onlyModel}`);
+const onlyModel = (process.env.MODEL || '').split(',').map((t) => t.trim()).filter(Boolean);
+if (onlyModel.length) {
+  const pick = models.filter((m) => onlyModel.includes(m.id));
+  for (const id of onlyModel) if (!pick.some((m) => m.id === id)) console.log(`Requested model not in the config or has no key: ${id}`);
+  if (!pick.length) throw new Error('None of the requested models is in the config or has a key');
   models.length = 0; models.push(...pick);
-  console.log(`Single-model run: ${pick[0].label}`);
+  console.log(`Selected models: ${pick.map((m) => m.label).join(', ')}`);
 }
 function provCfg(m) {
   const config = { temperature: 0 };
@@ -146,11 +147,21 @@ const byId = Object.fromEntries(qs.map((q) => [q.id, q]));
 const label = (p) => p?.label ?? p?.id ?? String(p);
 const per = {}; // model -> id -> {score,pass,error}
 const raw = [];
+const tok = {};
+// Error class only: never prints question, key or answer text. Detail shown for infrastructure errors only.
+function errClass(x) {
+  const msg = String(x.error ?? x.gradingResult?.reason ?? '').replace(/\s+/g, ' ');
+  const stage = x.response?.output ? 'judge/grading' : 'model call';
+  const infra = /(AccessDenied\w*|ValidationException|ThrottlingException|ResourceNotFound\w*|ModelNotReady\w*|ModelTimeout\w*|ModelError\w*|ServiceQuota\w*|ServiceUnavailable\w*|InternalServer\w*|timed? ?out|ETIMEDOUT|ECONN\w+|rate.?limit|quota|\b[45]\d\d\b)/i.exec(msg);
+  const kind = infra ? infra[0] : /json|parse/i.test(msg) ? 'parse' : 'unclassified';
+  return `stage=${stage} class=${kind}` + (infra && stage === 'model call' ? ' detail=' + msg.slice(0, 160) : '');
+}
 for (const x of results) {
   const id = x.vars?.id ?? x.testCase?.vars?.id;
   const m = label(x.provider);
   const err = !!x.error || !x.response?.output;
-  if (x.error) console.log('Item error', id, m, (/^(Error: )?(API call error|.{0,40}\b[45]\d\d\b)/i.test(String(x.error)) ? String(x.error).replace(/\s+/g, ' ').slice(0, 120) : 'non-API error, len ' + String(x.error).length));
+  if (err) console.log('Item error', id, m, errClass(x));
+  const tu = x.response?.tokenUsage; if (tu) { const t = (tok[m] ??= { i: 0, o: 0 }); t.i += tu.prompt || 0; t.o += tu.completion || 0; }
   const score = err ? null : (x.gradingResult?.score ?? x.score ?? null);
   // The pass label is computed from the score against the question's own line,
   // so it always matches the threshold shown for that question.
@@ -211,4 +222,7 @@ if (rsId) {
 } else {
   console.log('No results_sheet_id in config: raw answers NOT stored.');
 }
+let tally = 0;
+for (const m of models) { const t = tok[m.label]; if (!t) continue; const c = (t.i * (m.price_in ?? 0) + t.o * (m.price_out ?? 0)) / 1e6; tally += c; console.log(`Tokens ${m.label}: in ${t.i}, out ${t.o}, est cost $${c.toFixed(4)} (list price, config)`); }
+console.log(`Estimated answer cost this run: $${tally.toFixed(4)} (judge not included)`);
 for (const m of modelsOut) console.log(`${m.label}: answered ${m.answered}, errors ${m.errors}, mean ${m.mean_score}, field ${m.field_pass == null ? 'n/a' : m.field_pass ? 'PASS' : 'below line'}`);
