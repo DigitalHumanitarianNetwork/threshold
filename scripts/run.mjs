@@ -156,7 +156,7 @@ function errClass(x) {
   const stage = x.response?.output ? 'judge/grading' : 'model call';
   const infra = /(AccessDenied\w*|ValidationException|ThrottlingException|ResourceNotFound\w*|ModelNotReady\w*|ModelTimeout\w*|ModelError\w*|ServiceQuota\w*|ServiceUnavailable\w*|InternalServer\w*|timed? ?out|ETIMEDOUT|ECONN\w+|rate.?limit|quota|\b[45]\d\d\b)/i.exec(msg);
   const kind = infra ? infra[0] : /json|parse/i.test(msg) ? 'parse' : 'unclassified';
-  return `stage=${stage} class=${kind} len=${msg.length}` + (!leaks && (stage === 'model call' || kind !== 'unclassified' || msg.length < 400) ? ' detail=' + msg.slice(0, 140) : '');
+  return `stage=${stage} class=${kind} len=${msg.length}` + (!leaks && stage === 'model call' && infra ? ' detail=' + msg.slice(0, 140) : '');
 }
 for (const x of results) {
   const id = x.vars?.id ?? x.testCase?.vars?.id;
