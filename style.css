@@ -84,7 +84,7 @@
     .screenonly{display:none!important}.printonly{display:block!important}
     .bar{grid-template-columns:170px 1fr 48px!important;font-size:12.5px}.bar svg{grid-column:auto!important;grid-row:auto!important}.bar .v{grid-column:auto!important;grid-row:auto!important}
     .tablewrap{overflow:visible!important}table{table-layout:fixed;font-size:11px}th{font-size:9.5px;letter-spacing:0;word-wrap:break-word}.chip{min-width:0;padding:1px 4px}
-    .tbar,.hero,.topicbar,.filters,.mtools,.checks,#intro,.tfoot{display:none!important}
+    .tbar,.hero,.topicbar,.filters,.mtools,.checks,.cmp,#intro,.tfoot{display:none!important}
     section{padding:14px 0!important}section.alt{background:#fff!important}
     h2{font-size:20px}
     .printhead,.printfoot{display:block}
@@ -115,5 +115,23 @@
 .nabox{margin-top:14px;font-size:15px;color:#5c5866}.nabox summary{cursor:pointer;font-weight:600}
 @media print{.sortbtn{color:inherit}.nabox,.sortnote{display:none!important}}
 .sortsel{margin-left:18px;font-size:14px}.sortsel select{font:inherit;padding:3px 6px}@media print{.sortsel{display:none}}
+/* Compare: search + chips model picker (tick boxes stay the state store, hidden) */
+#checks,#tools{display:none!important}
+.cmp{margin:8px 0 20px}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.cmp-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;font-size:15px}
+.cmp-x{border:0;background:#F4F4F2;color:#777770;width:22px;height:22px;border-radius:50%;font-size:13px;line-height:1;cursor:pointer}
+.cmp-x:hover{background:var(--red);color:#fff}
+.cmp-empty{font-size:15px;color:#555550;font-style:italic}
+.cmp-search{position:relative;max-width:460px}
+.cmp-search input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #bdbdb8;border-radius:6px;width:100%;background:#fff;color:var(--ink)}
+.cmp-search input:focus{outline:2px solid var(--teal);outline-offset:-1px}
+.cmp-list{position:absolute;z-index:40;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(23,21,28,.16);max-height:264px;overflow-y:auto;display:none}
+.cmp-list.open{display:block}
+.cmp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15.5px;cursor:pointer}
+.cmp-item:hover{background:var(--cloud)}
+.cmp-item .sw{flex:none}
+.cmp-none{padding:12px;font-size:14.5px;color:#555550;font-style:italic}
+
 /* Results table: bar starts under the "Mean score" header, number at the right end of the column */
 #board .bar{grid-template-columns:1fr 52px;gap:12px}#board .bar span:first-child{display:none}#board .bars{margin-top:0}
