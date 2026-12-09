@@ -165,13 +165,13 @@
       "price_out": 1.7
     },
     {
-      "id": "bedrock:mistral.mistral-large-2407-v1:0",
+      "id": "bedrock:mistral.mistral-large-3-675b-instruct",
       "label": "Mistral Large (AWS Bedrock)",
       "key": "bedrock",
       "region": "us-east-1",
       "enabled": false,
-      "price_in": 2,
-      "price_out": 6
+      "price_in": 0.5,
+      "price_out": 1.5
     },
     {
       "id": "bedrock:mistral.mistral-small-2402-v1:0",
