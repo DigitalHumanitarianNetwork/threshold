@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "run_id": "2026-12-09T16-18-52-971Z",
+  "generated_at": "2026-12-09T16:22:12.659Z",
+  "field": "humanitarian",
+  "question_count": 9,
+  "judge": "google:gemini-3.5-flash-lite",
+  "field_threshold": 0.7,
+  "pass_threshold": 0.7,
+  "models": [
+    {
+      "id": "bedrock:us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "label": "Claude Haiku 4.5 (AWS Bedrock)",
+      "answered": 0,
+      "errors": 9,
+      "mean_score": null,
+      "pass_rate": null,
+      "field_pass": null,
+      "by_topic": {},
+      "by_difficulty": {}
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Principles",
+      "difficulty": "Easy",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q002",
+      "topic": "Coordination",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q003",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q004",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q005",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q006",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q007",
+      "topic": "Law",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q008",
+      "topic": "Coordination",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    },
+    {
+      "id": "Q009",
+      "topic": "Principles",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 4.5 (AWS Bedrock)": null
+      }
+    }
+  ],
+  "note": "Aggregate scores only. Question text, ideal answers and raw answers are private."
+}
