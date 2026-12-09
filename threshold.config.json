@@ -132,7 +132,7 @@
       "id": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0",
       "label": "Qwen3 235B (AWS Bedrock)",
       "key": "bedrock",
-      "region": "us-east-1",
+      "region": "us-east-2",
       "enabled": false,
       "price_in": 0.22,
       "price_out": 0.88
