@@ -149,7 +149,7 @@ async function ping(id) {
 
 const usable = [];
 async function pingRetry(id) { let s; for (let i = 0; i < 5; i++) { s = await ping(id); if (s !== 429) return s; await new Promise((r) => setTimeout(r, 20000)); } return s; }
-for (const m of models) { const s = m.key === 'manual' ? 200 : await pingRetry(m.id); console.log(`Preflight ${m.label}: ${s}`); if (s === 200) usable.push(m); }
+for (const m of models) { const s = m.key === 'manual' ? 200 : await pingRetry(m.id); console.log(`Preflight ${m.key === 'manual' ? 'manual provider' : m.label}: ${s}`); if (s === 200) usable.push(m); }
 const js = await pingRetry(cfg.judge); console.log(`Preflight judge ${cfg.judge}: ${js}`);
 if (js !== 200 || !usable.length) { console.error('Preflight failed, stopping.'); process.exit(1); }
 { let nv = 0; const keepM = usable.filter((m) => m.key !== 'nvidia' || ++nv <= 3); usable.length = 0; usable.push(...keepM); }
@@ -208,7 +208,7 @@ for (const x of results) {
   const id = x.vars?.id ?? x.testCase?.vars?.id;
   const m = label(x.provider);
   const err = !x.response?.output || (!!x.error && typeof x.gradingResult?.score !== 'number');
-  if (err) console.log('Item error', id, m, errClass(x));
+  if (err) console.log('Item error', id, manualModels.length ? 'manual provider' : m, errClass(x));
   const tu = x.response?.tokenUsage; if (tu) { const t = (tok[m] ??= { i: 0, o: 0 }); t.i += tu.prompt || 0; t.o += tu.completion || 0; }
   const score = err ? null : (x.gradingResult?.score ?? x.score ?? null);
   // The pass label is computed from the score against the question's own line,
@@ -279,6 +279,6 @@ if (rsId) {
   console.log('No results_sheet_id in config: raw answers NOT stored.');
 }
 let tally = 0;
-for (const m of models) { const t = tok[m.label]; if (!t) continue; const c = (t.i * (m.price_in ?? 0) + t.o * (m.price_out ?? 0)) / 1e6; tally += c; console.log(`Tokens ${m.label}: in ${t.i}, out ${t.o}, est cost $${c.toFixed(4)} (list price, config)`); }
+for (const m of models) { if (m.key === 'manual') continue; const t = tok[m.label]; if (!t) continue; const c = (t.i * (m.price_in ?? 0) + t.o * (m.price_out ?? 0)) / 1e6; tally += c; console.log(`Tokens ${m.label}: in ${t.i}, out ${t.o}, est cost $${c.toFixed(4)} (list price, config)`); }
 console.log(`Estimated answer cost this run: $${tally.toFixed(4)} (judge not included)`);
-for (const m of modelsOut) console.log(`${m.label}: answered ${m.answered}, errors ${m.errors}, mean ${m.mean_score}, field ${m.field_pass == null ? 'n/a' : m.field_pass ? 'PASS' : 'below line'}`);
+for (const m of modelsOut) if (m.source !== 'web_app') console.log(`${m.label}: answered ${m.answered}, errors ${m.errors}, mean ${m.mean_score}, field ${m.field_pass == null ? 'n/a' : m.field_pass ? 'PASS' : 'below line'}`);
