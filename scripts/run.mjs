@@ -43,13 +43,19 @@ console.log(`Questions loaded: ${qs.length}`);
 if (!qs.length) throw new Error('No questions found');
 
 // --- 2. build the Promptfoo config in the runner temp dir (never committed)
+const requested = (process.env.MODEL || '').split(',').map((t) => t.trim()).filter(Boolean);
+const manualKey = 'manual:sheet';
+if (requested.includes(manualKey)) {
+  if (requested.length !== 1 || limit !== 0) throw new Error('Select the manual mode alone, with no question limit');
+  cfg.models.push({id:manualKey, label:'Manual web app', key:'manual', enabled:false, source:'web_app'});
+}
 const models = cfg.models.filter((m) => m.enabled !== false || (process.env.MODEL || '').split(',').map((t) => t.trim()).includes(m.id)).filter((m) => {
-  const k = m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
+  const k = m.key === 'manual' ? true : m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!k) console.log(`Skipping ${m.label}: no key`);
   return !!k;
 });
 const cfBase = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1`;
-const onlyModel = (process.env.MODEL || '').split(',').map((t) => t.trim()).filter(Boolean);
+const onlyModel = requested;
 if (onlyModel.length) {
   const pick = models.filter((m) => onlyModel.includes(m.id));
   for (const id of onlyModel) if (!pick.some((m) => m.id === id)) console.log(`Requested model not in the config or has no key: ${id}`);
@@ -57,7 +63,46 @@ if (onlyModel.length) {
   models.length = 0; models.push(...pick);
   console.log(`Selected models: ${pick.map((m) => m.label).join(', ')}`);
 }
+// Manual (web-app) models: cleaned answers pasted by a person live in the private results sheet,
+// tab 'Manual answers' (row 1 = model ids, column A = question ids). They are judged like any other answer.
+const manualModels = models.filter((m) => m.key === 'manual');
+if (manualModels.length && (manualModels.length !== models.length || !onlyModel.length)) {
+  throw new Error('Manual runs require an explicit selection with no API answer models');
+}
+if (manualModels.length) {
+  const mr = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.results_sheet_id}/values/${encodeURIComponent('Manual answers!A1:Z60')}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!mr.ok) throw new Error(`Manual answers read failed: HTTP ${mr.status}`);
+  const g = (await mr.json()).values ?? [];
+  const head = g[0] ?? [];
+  for (const m of manualModels) {
+    const ci = head.indexOf(m.id);
+    if (ci <= 0 || head.lastIndexOf(m.id) !== ci) throw new Error('Expected exactly one matching manual answer column');
+    const meta = Object.fromEntries(g.slice(1).filter((r) => ['Label','Collected','Account','Condition'].includes(r[0])).map((r) => [r[0],r[ci]]));
+    if (!['Label','Collected','Account','Condition'].every((key) => typeof meta[key] === 'string' && meta[key].trim())) throw new Error('Manual run metadata is incomplete');
+    Object.assign(m,{label:meta.Label,collected:meta.Collected,account:meta.Account,search_note:meta.Condition});
+    m.answers = Object.create(null);
+    for (const q of qs) {
+      const matches = g.slice(1).filter((r) => r[0] === q.id);
+      const answer = matches[0]?.[ci];
+      if (matches.length !== 1 || typeof answer !== 'string' || !answer.trim()) throw new Error('Expected exactly one manual answer for each question');
+      m.answers[q.id] = answer;
+    }
+    console.log(`Manual answers loaded: ${Object.keys(m.answers).length}`);
+  }
+}
+const manualProvider = join(tmp, 'threshold-manual-provider.cjs');
+if (manualModels.length) writeFileSync(manualProvider, `
+module.exports = class ManualProvider {
+  constructor(options) { this.config = options.config; this.label = options.label; }
+  id() { return this.label; }
+  async callApi(prompt, context) {
+    const answer = this.config.answers[context?.vars?.id];
+    return typeof answer === 'string' ? { output: answer, tokenUsage: { total: 0, prompt: 0, completion: 0 } } : { error: 'No manual answer for question' };
+  }
+};
+`, { mode: 0o600 });
 function provCfg(m) {
+  if (m.key === 'manual') return { id: 'file://' + manualProvider, label: m.label, config: { answers: m.answers } };
   const config = { temperature: 0 };
   if (m.key === 'cloudflare') { config.apiBaseUrl = cfBase; config.apiKeyEnvar = 'CLOUDFLARE_API_TOKEN'; }
   if (m.key === 'bedrock') { config.region = m.region || 'us-east-1'; }
@@ -78,6 +123,7 @@ const pf = {
 // --- 2b. preflight: one tiny call per model and for the judge. Prints HTTP status only, never content.
 async function ping(id) {
   const [prov, ...rest] = id.split(':'); const model = rest.join(':');
+  if (prov === 'manual') return 200;
   if (prov === 'bedrock') return 200; // no cheap preflight for SigV4; errors show up per item
   const ctl = AbortSignal.timeout(60000);
   try {
@@ -103,7 +149,7 @@ async function ping(id) {
 
 const usable = [];
 async function pingRetry(id) { let s; for (let i = 0; i < 5; i++) { s = await ping(id); if (s !== 429) return s; await new Promise((r) => setTimeout(r, 20000)); } return s; }
-for (const m of models) { const s = await pingRetry(m.id); console.log(`Preflight ${m.label}: ${s}`); if (s === 200) usable.push(m); }
+for (const m of models) { const s = m.key === 'manual' ? 200 : await pingRetry(m.id); console.log(`Preflight ${m.label}: ${s}`); if (s === 200) usable.push(m); }
 const js = await pingRetry(cfg.judge); console.log(`Preflight judge ${cfg.judge}: ${js}`);
 if (js !== 200 || !usable.length) { console.error('Preflight failed, stopping.'); process.exit(1); }
 { let nv = 0; const keepM = usable.filter((m) => m.key !== 'nvidia' || ++nv <= 3); usable.length = 0; usable.push(...keepM); }
@@ -170,7 +216,8 @@ for (const x of results) {
   (per[m] ??= {})[id] = { score, pass: err ? null : passFor(score, byId[id] ?? { passThreshold: fieldThreshold }), error: err };
   raw.push({ id, model: m, answer: x.response?.output ?? null, error: x.error ?? null, score, judge_reason: x.gradingResult?.reason ?? null, latency_ms: x.latencyMs ?? null });
 }
-const modelsOut = models.map((mm) => buildModelOut(mm, per[mm.label] ?? {}, byId, fieldThreshold));
+const modelsOut = models.map((mm) => ({ ...buildModelOut(mm, per[mm.label] ?? {}, byId, fieldThreshold), ...(mm.source ? { source: mm.source, collected: mm.collected, account: mm.account, search_note: mm.search_note } : {}) }));
+const holdPublish = models.some((m) => m.key === 'manual' || m.hold_publish); // held until the owner has reviewed how it looks
 const pub = {
   schema: 1, run_id: runId, generated_at: new Date().toISOString(), field,
   question_count: qs.length, judge: cfg.judge,
@@ -180,7 +227,14 @@ const pub = {
   note: 'Aggregate scores only. Question text, ideal answers and raw answers are private.',
 };
 if (limit > 0) console.log('Test run (question limit ' + limit + '): public results/ not written.');
-else {
+else if (holdPublish) {
+  if (models.some((m, i) => m.key === 'manual' && (modelsOut[i].answered !== qs.length || modelsOut[i].errors))) {
+    throw new Error('Incomplete manual run: all questions must have a valid score');
+  }
+  const hr = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.results_sheet_id}/values/${encodeURIComponent('Held results!A1')}:append?valueInputOption=RAW`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ values: [[runId, JSON.stringify(pub)]] }) });
+  if (!hr.ok) throw new Error(`Held results write failed: HTTP ${hr.status}`);
+  console.log('Held run: public results/ not written. Scores saved to the private Held results tab.');
+} else {
 mkdirSync('results/runs', { recursive: true });
 writeFileSync('results/latest.json', JSON.stringify(pub, null, 2) + '\n');
 writeFileSync(`results/runs/${runId}.json`, JSON.stringify(pub, null, 2) + '\n');
@@ -206,7 +260,7 @@ if (rsId) {
     const ids = grid.slice(1).map((r) => r[0]);
     for (const q of qs) if (!ids.includes(q.id)) ids.push(q.id);
     const base = head.length;
-    const cols = models.map((m) => `${stamp} | ${m.label}`);
+    const cols = models.map((m) => `${stamp} | ${m.label}${m.key === 'manual' ? ' | ' + m.search_note : ''}`);
     const body = [[...fixedHead, ...head.slice(fixedHead.length), ...cols]];
     for (const id of ids) {
       const q = byId[id]; const old = grid.slice(1).find((r) => r[0] === id) ?? [];
