@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "run_id": "2026-12-10T09-54-10-999Z",
+  "generated_at": "2026-12-10T09:54:34.602Z",
+  "field": "humanitarian",
+  "question_count": 9,
+  "judge": "google:gemini-3.5-flash-lite",
+  "field_threshold": 0.7,
+  "pass_threshold": 0.7,
+  "models": [
+    {
+      "id": "manual:sheet",
+      "label": "ChatGPT GPT-5.6 Luna",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.85,
+      "pass_rate": 0.78,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 2
+        },
+        "Coordination": {
+          "mean": 0.78,
+          "n": 2
+        },
+        "Funding and data": {
+          "mean": 0.71,
+          "n": 2
+        },
+        "Standards": {
+          "mean": 0.84,
+          "n": 2
+        },
+        "Law": {
+          "mean": 1,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 1,
+          "n": 1
+        },
+        "Medium": {
+          "mean": 0.81,
+          "n": 6
+        },
+        "Hard": {
+          "mean": 0.9,
+          "n": 2
+        }
+      },
+      "source": "web_app",
+      "collected": "2026-12-10",
+      "account": "free",
+      "search_note": "via web app"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Principles",
+      "difficulty": "Easy",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 1
+      }
+    },
+    {
+      "id": "Q002",
+      "topic": "Coordination",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 0.75
+      }
+    },
+    {
+      "id": "Q003",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 0.67
+      }
+    },
+    {
+      "id": "Q004",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 0.75
+      }
+    },
+    {
+      "id": "Q005",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 0.67
+      }
+    },
+    {
+      "id": "Q006",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 1
+      }
+    },
+    {
+      "id": "Q007",
+      "topic": "Law",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 1
+      }
+    },
+    {
+      "id": "Q008",
+      "topic": "Coordination",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 0.8
+      }
+    },
+    {
+      "id": "Q009",
+      "topic": "Principles",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "ChatGPT GPT-5.6 Luna": 1
+      }
+    }
+  ],
+  "note": "Aggregate scores only. Question text, ideal answers and raw answers are private."
+}
