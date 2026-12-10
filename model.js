@@ -11,10 +11,10 @@ T.load().then(function(runs){
     var m=run.models.filter(function(x){return x.label===label;})[0];
     document.getElementById('intro').textContent='Run '+T.when(run)+' UTC. Judge: '+run.judge+'. Field pass line: '+(run.field_threshold!=null?run.field_threshold:run.pass_threshold)+'. Single questions can have their own line.';
     var st=document.getElementById('stats');T.clear(st);
-    function stat(v,l){var s=T.el('div',{'class':'stat'});s.appendChild(T.el('b',null,v));s.appendChild(T.el('span',null,l));st.appendChild(s);}
+    function stat(v,l){var s=T.el('div',{'class':'stat'});var score=T.el('b',null,v);if(l==='mean score')T.addSource(score,m);s.appendChild(score);s.appendChild(T.el('span',null,l));st.appendChild(s);}
     stat(T.fmt(m.mean_score),'mean score');stat(m.pass_rate==null?'n/a':Math.round(m.pass_rate*100)+'%','of scored questions passed');stat(m.answered+' of '+run.question_count,'questions scored ('+m.errors+' without a score)');
-    ['topic','diff'].forEach(function(id){var box=document.getElementById(id);T.clear(box);var o=id==='topic'?m.by_topic:m.by_difficulty;Object.keys(o||{}).forEach(function(k){T.bar(box,k,o[k].mean,o[k].n);});});
-    var t=document.getElementById('qtable');T.clear(t);var hr=T.el('tr');['ID','Topic','Difficulty','Score'].forEach(function(x){hr.appendChild(T.el('th',null,x));});t.appendChild(hr);
+    ['topic','diff'].forEach(function(id){var box=document.getElementById(id);T.clear(box);var o=id==='topic'?m.by_topic:m.by_difficulty;Object.keys(o||{}).forEach(function(k){T.bar(box,k,o[k].mean,o[k].n);T.addSource(box.lastElementChild.firstElementChild,m);});});
+    var t=document.getElementById('qtable');T.clear(t);var hr=T.el('tr');['ID','Topic','Difficulty','Score'].forEach(function(x){var th=T.el('th',null,x);if(x==='Score')T.addSource(th,m);hr.appendChild(th);});t.appendChild(hr);
     run.questions.forEach(function(q){var s=q.scores?q.scores[label]:null;var tr=T.el('tr');tr.appendChild(T.el('td',null,q.id));tr.appendChild(T.el('td',null,q.topic));tr.appendChild(T.el('td',null,q.difficulty));var td=T.el('td');if(s==null)td.appendChild(T.el('span',{'class':'nos'},'no score'));else td.appendChild(T.chip(s));tr.appendChild(td);t.appendChild(tr);});
   }
   mr.onchange=draw;draw();
@@ -29,6 +29,6 @@ T.load().then(function(runs){
   pts.forEach(function(p,i){s.appendChild(T.svg('circle',{cx:xs(i),cy:ys(p.m.mean_score),r:5,fill:T.col(p.m.mean_score||0)}));var tx=T.svg('text',{x:xs(i),y:H-12,'font-size':10,fill:'#555550','text-anchor':'middle'});tx.textContent=p.r.generated_at.slice(11,16);s.appendChild(tx);});
   ch.appendChild(s);
   var h=document.getElementById('history');var hr=T.el('tr');['Run (UTC)','Scored','Mean','Passed'].forEach(function(x){hr.appendChild(T.el('th',null,x));});h.appendChild(hr);
-  pts.slice().reverse().forEach(function(p){var r=T.el('tr');r.appendChild(T.el('td',null,T.when(p.r)));r.appendChild(T.el('td',null,p.m.answered+' of '+p.r.question_count));r.appendChild(T.el('td',null,T.fmt(p.m.mean_score)));r.appendChild(T.el('td',null,p.m.pass_rate==null?'n/a':Math.round(p.m.pass_rate*100)+'%'));h.appendChild(r);});
+  pts.slice().reverse().forEach(function(p){var r=T.el('tr');r.appendChild(T.el('td',null,T.when(p.r)));r.appendChild(T.el('td',null,p.m.answered+' of '+p.r.question_count));var ms=T.el('td',null,T.fmt(p.m.mean_score));T.addSource(ms,p.m);r.appendChild(ms);r.appendChild(T.el('td',null,p.m.pass_rate==null?'n/a':Math.round(p.m.pass_rate*100)+'%'));h.appendChild(r);});
 }).catch(T.fail);
 })();
