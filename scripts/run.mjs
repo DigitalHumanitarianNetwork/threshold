@@ -60,10 +60,11 @@ if (v3Pilot) {
     for(let i=0;i<qs.length;i++) {
       const q=qs[i], flags={actionability:i>=7,grounding:[1,3,4,5,6,7,8].includes(i)};
       const res=await _fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-        method:'POST',signal:AbortSignal.timeout(55000),headers:{'content-type':'application/json','x-goog-api-key':process.env.GOOGLE_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:instruct}]},contents:[{role:'user',parts:[{text:JSON.stringify({question:q.question,reference:q.ideal,key_points:q.keypoints,must_not_say:q.mustnot,applicability:flags,candidate:v[i+1][0]})}]}],generationConfig:{temperature:0,responseMimeType:'application/json',maxOutputTokens:1024}})});
+        method:'POST',signal:AbortSignal.timeout(55000),headers:{'content-type':'application/json','x-goog-api-key':process.env.GOOGLE_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:instruct}]},contents:[{role:'user',parts:[{text:JSON.stringify({question:q.question,reference:q.ideal,key_points:q.keypoints,must_not_say:q.mustnot,applicability:flags,candidate:v[i+1][0]})}]}],generationConfig:{temperature:0,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{accuracy:{type:'INTEGER',minimum:0,maximum:2},completeness:{type:'INTEGER',minimum:0,maximum:2},actionability:{type:'INTEGER',minimum:-1,maximum:2},grounding:{type:'INTEGER',minimum:-1,maximum:2},clarity:{type:'INTEGER',minimum:0,maximum:2},material_error:{type:'BOOLEAN'}},required:['accuracy','completeness','actionability','grounding','clarity','material_error']},maxOutputTokens:1024}})});
       if(!res.ok)throw new Error(`Pilot judge stopped on HTTP ${res.status}; no fallback or retries`);
       const rr=await res.json(); const x=JSON.parse(rr.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text).join('')||'null');
       const keys=['accuracy','completeness','actionability','grounding','clarity'];
+      if(x && typeof x==='object') for(const k of ['actionability','grounding']) if(flags[k]===false) x[k]=-1;
       if(!x || Object.keys(x).length!==6 || typeof x.material_error!=='boolean' || keys.some(k=>flags[k]===false?x[k]!==-1:![0,1,2].includes(x[k]))) throw new Error('Pilot judge output did not match the score schema');
       const present=keys.map(k=>x[k]).filter(z=>z!==-1);
       const rawRubric=present.reduce((a,b)=>a+b,0)/(2*present.length);
