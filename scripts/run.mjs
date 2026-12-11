@@ -44,12 +44,19 @@ if (!qs.length) throw new Error('No questions found');
 
 // --- 2. build the Promptfoo config in the runner temp dir (never committed)
 const requested = (process.env.MODEL || '').split(',').map((t) => t.trim()).filter(Boolean);
+const diagnostic = requested.includes('manual:sonnet-q005');
+if (diagnostic) {
+  if (requested.length !== 1 || limit !== 0 || field !== 'humanitarian') throw new Error('Invalid diagnostic parameters');
+  qs = qs.filter(q => q.id === 'Q005');
+  if (qs.length !== 1) throw new Error('Expected exactly one Q005');
+  requested[0] = 'manual:sheet';
+}
 const manualKey = 'manual:sheet';
 if (requested.includes(manualKey)) {
   if (requested.length !== 1 || limit !== 0) throw new Error('Select the manual mode alone, with no question limit');
   cfg.models.push({id:manualKey, label:'Manual web app', key:'manual', enabled:false, source:'web_app'});
 }
-const models = cfg.models.filter((m) => m.enabled !== false || (process.env.MODEL || '').split(',').map((t) => t.trim()).includes(m.id)).filter((m) => {
+const models = cfg.models.filter((m) => m.enabled !== false || requested.includes(m.id)).filter((m) => {
   const k = m.key === 'manual' ? true : m.key === 'bedrock' ? (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) : m.key === 'gemini' ? process.env.GOOGLE_API_KEY : m.key === 'cloudflare' ? (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) : m.key === 'nvidia' ? process.env.NVIDIA_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!k) console.log(`Skipping ${m.label}: no key`);
   return !!k;
@@ -80,6 +87,7 @@ if (manualModels.length) {
     const meta = Object.fromEntries(g.slice(1).filter((r) => ['Label','Collected','Account','Condition'].includes(r[0])).map((r) => [r[0],r[ci]]));
     if (!['Label','Collected','Account','Condition'].every((key) => typeof meta[key] === 'string' && meta[key].trim())) throw new Error('Manual run metadata is incomplete');
     Object.assign(m,{label:meta.Label,collected:meta.Collected,account:meta.Account,search_note:meta.Condition});
+    if (diagnostic && (m.label !== 'Claude Sonnet 5.5' || m.collected !== '2026-12-10' || m.account !== 'free')) throw new Error('Diagnostic input does not match approved run');
     m.answers = Object.create(null);
     for (const q of qs) {
       const matches = g.slice(1).filter((r) => r[0] === q.id);
@@ -215,6 +223,15 @@ for (const x of results) {
   // so it always matches the threshold shown for that question.
   (per[m] ??= {})[id] = { score, pass: err ? null : passFor(score, byId[id] ?? { passThreshold: fieldThreshold }), error: err };
   raw.push({ id, model: m, answer: x.response?.output ?? null, error: x.error ?? null, score, judge_reason: x.gradingResult?.reason ?? null, latency_ms: x.latencyMs ?? null });
+}
+if (diagnostic) {
+  const [x] = raw;
+  if (raw.length !== 1 || x.id !== 'Q005' || typeof x.score !== 'number' || x.score < 0 || x.score > 1) throw new Error('No valid single-question diagnostic score');
+  const title = 'Judge diagnostics';
+  const hr = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${cfg.results_sheet_id}/values/${encodeURIComponent(title+'!A1')}:append?valueInputOption=RAW`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ values: [[runId, x.model, x.id, x.score, cfg.judge, x.judge_reason]] }) });
+  if (!hr.ok) throw new Error(`Diagnostic write failed: HTTP ${hr.status}`);
+  console.log('Private diagnostic recorded. No published or canonical scores written.');
+  process.exit(0);
 }
 const modelsOut = models.map((mm) => ({ ...buildModelOut(mm, per[mm.label] ?? {}, byId, fieldThreshold), ...(mm.source ? { source: mm.source, collected: mm.collected, account: mm.account, search_note: mm.search_note } : {}) }));
 const holdPublish = models.some((m) => m.key === 'manual' || m.hold_publish); // held until the owner has reviewed how it looks
