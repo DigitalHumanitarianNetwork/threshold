@@ -13,12 +13,12 @@
       "label": "Claude Sonnet 5.5",
       "answered": 9,
       "errors": 0,
-      "mean_score": 0.87,
-      "pass_rate": 0.89,
+      "mean_score": 0.98,
+      "pass_rate": 1.0,
       "field_pass": true,
       "by_topic": {
         "Principles": {
-          "mean": 1,
+          "mean": 1.0,
           "n": 2
         },
         "Coordination": {
@@ -26,25 +26,25 @@
           "n": 2
         },
         "Funding and data": {
-          "mean": 1,
+          "mean": 1.0,
           "n": 2
         },
         "Standards": {
-          "mean": 0.5,
+          "mean": 1.0,
           "n": 2
         },
         "Law": {
-          "mean": 1,
+          "mean": 1.0,
           "n": 1
         }
       },
       "by_difficulty": {
         "Easy": {
-          "mean": 1,
+          "mean": 1.0,
           "n": 1
         },
         "Medium": {
-          "mean": 0.83,
+          "mean": 1.0,
           "n": 6
         },
         "Hard": {
@@ -101,7 +101,7 @@
       "difficulty": "Medium",
       "threshold": 0.7,
       "scores": {
-        "Claude Sonnet 5.5": 0
+        "Claude Sonnet 5.5": 1
       }
     },
     {
