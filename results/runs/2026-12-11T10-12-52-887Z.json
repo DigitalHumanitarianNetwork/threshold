@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "run_id": "2026-12-11T10-12-52-887Z",
+  "generated_at": "2026-12-11T10:13:03.828Z",
+  "field": "humanitarian",
+  "question_count": 9,
+  "judge": "google:gemini-3.5-flash-lite",
+  "field_threshold": 0.7,
+  "pass_threshold": 0.7,
+  "models": [
+    {
+      "id": "manual:sheet",
+      "label": "Claude Haiku 5.5",
+      "answered": 9,
+      "errors": 0,
+      "mean_score": 0.98,
+      "pass_rate": 1,
+      "field_pass": true,
+      "by_topic": {
+        "Principles": {
+          "mean": 1,
+          "n": 2
+        },
+        "Coordination": {
+          "mean": 0.9,
+          "n": 2
+        },
+        "Funding and data": {
+          "mean": 1,
+          "n": 2
+        },
+        "Standards": {
+          "mean": 1,
+          "n": 2
+        },
+        "Law": {
+          "mean": 1,
+          "n": 1
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "mean": 1,
+          "n": 1
+        },
+        "Medium": {
+          "mean": 1,
+          "n": 6
+        },
+        "Hard": {
+          "mean": 0.9,
+          "n": 2
+        }
+      },
+      "source": "web_app",
+      "collected": "2026-12-10",
+      "account": "free",
+      "search_note": "via web app"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Principles",
+      "difficulty": "Easy",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q002",
+      "topic": "Coordination",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q003",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q004",
+      "topic": "Funding and data",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q005",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q006",
+      "topic": "Standards",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q007",
+      "topic": "Law",
+      "difficulty": "Medium",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    },
+    {
+      "id": "Q008",
+      "topic": "Coordination",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 0.8
+      }
+    },
+    {
+      "id": "Q009",
+      "topic": "Principles",
+      "difficulty": "Hard",
+      "threshold": 0.7,
+      "scores": {
+        "Claude Haiku 5.5": 1
+      }
+    }
+  ],
+  "note": "Aggregate scores only. Question text, ideal answers and raw answers are private."
+}
